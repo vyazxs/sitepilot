@@ -1,0 +1,30 @@
+name: Package Chrome extension
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package extension
+        run: python3 package-extension.py
+      - name: Verify manifest
+        run: unzip -p dist/sitepilot.zip manifest.json >/dev/null
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitepilot-extension
+          path: dist/sitepilot.zip
+      - name: Attach ZIP to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/sitepilot.zip

@@ -18,11 +18,14 @@ SitePilot is a local-first Chrome extension for keeping website notes, useful li
 
 ## Install in Chrome
 
-1. Download or clone this repository.
-2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode**.
-4. Choose **Load unpacked** and select the `SitePilot` project folder containing `manifest.json`.
-5. Pin SitePilot from the Extensions menu for convenient popup access.
+1. Download the repository ZIP and extract it, or clone the repository.
+2. Open the extracted folder and confirm that `manifest.json` is directly inside it.
+   - A GitHub repository ZIP contains a folder such as `sitepilot-main`; select that folder, not the ZIP file.
+   - Chrome cannot load a `.zip` archive directly.
+3. Open `chrome://extensions` in Chrome.
+4. Turn on **Developer mode**.
+5. Choose **Load unpacked** and select the `SitePilot` project folder containing `manifest.json`.
+6. Pin SitePilot from the Extensions menu for convenient popup access.
 
 After changing files, use the **Reload** button on the extension card. No build step or external package is required.
 
