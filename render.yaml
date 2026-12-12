@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: sitepilot-discord-studio
+    runtime: node
+    plan: standard
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sitepilot-postgres
+          property: connectionString
+      - key: DATABASE_SSL
+        value: "true"
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: CORS_EXTENSION_IDS
+        sync: false
+
+databases:
+  - name: sitepilot-postgres
+    plan: basic-256mb
+    databaseName: sitepilot
+    user: sitepilot

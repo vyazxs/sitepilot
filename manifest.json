@@ -2,24 +2,21 @@
   "manifest_version": 3,
   "name": "SitePilot",
   "short_name": "SitePilot",
-  "version": "1.0.0",
-  "description": "Your internet. Your control center.",
-  "permissions": [
-    "storage",
-    "tabs",
-    "alarms",
-    "notifications",
-    "favicon",
-    "clipboardWrite"
+  "version": "1.1.0",
+  "description": "Visual Discord bot studio with secure backend hosting.",
+  "permissions": ["storage"],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Open SitePilot",
-    "default_popup": "popup.html"
+    "default_title": "Open SitePilot Discord Bot Studio"
   },
-  "options_page": "dashboard.html",
+  "options_page": "bot-studio.html",
   "icons": {
     "16": "assets/icons/icon16.png",
     "48": "assets/icons/icon48.png",

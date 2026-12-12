@@ -1,0 +1,22 @@
+{
+  "name": "sitepilot-discord-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SitePilot Discord bot studio backend and Chrome extension",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "package:extension": "python3 package-extension.py",
+    "secret:encryption": "node scripts/generate-encryption-key.js",
+    "secret:password-hash": "node scripts/hash-password.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}

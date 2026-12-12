@@ -11,18 +11,9 @@ OUTPUT = DIST / "sitepilot.zip"
 RUNTIME_FILES = (
     "manifest.json",
     "background.js",
-    "dashboard.html",
-    "dashboard.css",
-    "dashboard.js",
-    "popup.html",
-    "popup.css",
-    "popup.js",
-    "quick-actions.js",
-    "reminders.js",
-    "settings.js",
-    "statistics.js",
-    "storage.js",
-    "website-detection.js",
+    "bot-studio.html",
+    "bot-studio.css",
+    "bot-studio.js",
 )
 
 

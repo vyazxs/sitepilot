@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SitePilot — Discord Bot Studio</title>
+  <link rel="stylesheet" href="bot-studio.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-action="home">
+        <span class="brand-icon">S<span>✦</span></span>
+        <span class="brand-text">sitepilot<small>DISCORD BOT STUDIO</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="bots"><span>◉</span> My bots <b id="bot-count">0</b></button>
+        <button class="nav-item" data-view="commands"><span>⌘</span> Command builder</button>
+        <button class="nav-item" data-view="modules"><span>◈</span> Server systems</button>
+        <button class="nav-item" data-view="automations"><span>⤳</span> Automations</button>
+        <button class="nav-item" data-view="logs"><span>▤</span> Runtime logs</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-card"><span>◈</span><div><strong>Encrypted by design</strong><small>Bot tokens are encrypted at rest</small></div></div>
+        <button class="profile-button" data-action="logout"><span class="avatar">S</span><span id="profile-name">Workspace admin<small>Sign out</small></span><span class="logout-icon">↗</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span>Workspace</span><b>/</b><strong id="crumb-title">Overview</strong></div>
+        <div class="top-actions">
+          <div class="backend-status"><i></i><span id="backend-label">Connecting</span></div>
+          <button class="button button-quiet" data-action="refresh">↻ <span>Refresh</span></button>
+          <button class="button button-primary" data-action="create-bot">＋ Create bot</button>
+        </div>
+      </header>
+      <section id="content" class="content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="bot-studio.js"></script>
+</body>
+</html>
