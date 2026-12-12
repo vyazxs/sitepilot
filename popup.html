@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SitePilot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <a class="brand" href="#" aria-label="SitePilot home">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span>sitepilot<small>YOUR CONTROL CENTER</small></span>
+      </a>
+      <button class="icon-button" id="open-settings" title="Open settings" aria-label="Open settings">⚙</button>
+    </header>
+
+    <section class="site-card" aria-labelledby="site-title">
+      <div class="site-eyebrow"><span class="live-dot"></span> YOU'RE ON</div>
+      <div class="site-identity">
+        <img id="site-favicon" alt="" hidden>
+        <span id="site-fallback" class="site-fallback">◎</span>
+        <div class="site-copy">
+          <h1 id="site-title">Finding your page…</h1>
+          <p id="site-url"></p>
+        </div>
+      </div>
+      <div class="site-stats">
+        <div><strong id="site-visits">—</strong><span>visits</span></div>
+        <div><strong id="site-notes">—</strong><span>saved notes</span></div>
+        <div><strong id="site-reminders">—</strong><span>reminders</span></div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><h2>Website memory</h2><button class="text-button" id="open-memory">View all <span>↗</span></button></div>
+      <div id="notes-list" class="notes-list"></div>
+      <form id="note-form" class="inline-form" hidden>
+        <label class="sr-only" for="note-input">Write a note</label>
+        <textarea id="note-input" rows="2" maxlength="1000" placeholder="Save a thought about this website…" required></textarea>
+        <button class="primary-button" type="submit">Save note <span>↗</span></button>
+      </form>
+      <button class="add-note-button" id="toggle-note"><span>＋</span> Add a note</button>
+    </section>
+
+    <section class="section-block actions-section">
+      <div class="section-heading"><h2>Quick actions</h2><button class="text-button" id="manage-actions">Manage <span>↗</span></button></div>
+      <div id="actions-list" class="actions-list"></div>
+    </section>
+
+    <form id="reminder-form" class="reminder-composer" hidden>
+      <div class="section-heading"><h2>New reminder</h2><button type="button" class="close-button" id="close-reminder" aria-label="Close">×</button></div>
+      <label>What should you remember?<input name="title" maxlength="120" placeholder="e.g. Finish this article" required></label>
+      <label>When<input name="dueAt" type="datetime-local" required></label>
+      <button class="primary-button" type="submit">Create reminder <span>↗</span></button>
+    </form>
+
+    <footer class="popup-footer">
+      <button class="quiet-button" id="toggle-reminder">◷ <span>Remind me</span></button>
+      <button class="dashboard-button" id="open-dashboard">Open dashboard <span>↗</span></button>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="storage.js"></script>
+  <script src="website-detection.js"></script>
+  <script src="quick-actions.js"></script>
+  <script src="reminders.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

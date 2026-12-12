@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "SitePilot",
+  "short_name": "SitePilot",
+  "version": "1.0.0",
+  "description": "Your internet. Your control center.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms",
+    "notifications",
+    "favicon",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open SitePilot",
+    "default_popup": "popup.html"
+  },
+  "options_page": "dashboard.html",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

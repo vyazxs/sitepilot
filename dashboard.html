@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>SitePilot — Your control center</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="loading-screen" id="loading-screen" aria-label="Loading SitePilot">
+    <span class="brand-mark"><i></i><b></b></span>
+    <span class="loading-name">sitepilot</span>
+    <span class="loading-line"></span>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SitePilot dashboard">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span class="brand-name">sitepilot<small>YOUR CONTROL CENTER</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#dashboard" data-route="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a href="#websites" data-route="websites"><span class="nav-icon">▤</span><span>My Websites</span><span class="nav-count" id="bookmark-count"></span></a>
+        <a href="#memory" data-route="memory"><span class="nav-icon">◈</span><span>Website Memory</span></a>
+        <a href="#actions" data-route="actions"><span class="nav-icon">✳</span><span>Quick Actions</span></a>
+        <a href="#reminders" data-route="reminders"><span class="nav-icon">◷</span><span>Reminders</span><span class="nav-count" id="reminder-count"></span></a>
+        <a href="#statistics" data-route="statistics"><span class="nav-icon">▥</span><span>Statistics</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="#settings" data-route="settings"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <div class="privacy-card"><span class="privacy-lock">⌑</span><div><strong>Your data stays yours</strong><small>Stored locally on this device</small></div></div>
+        <div class="version-label">SITEPILOT <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="page-title">Dashboard</strong></div>
+        <div class="topbar-tools">
+          <label class="search-box" for="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="Search websites…" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="topbar-site" id="active-site-button" title="Open current website profile"><span class="topbar-site-dot"></span><span id="active-site-label">Detecting site…</span><span>↗</span></button>
+        </div>
+      </header>
+      <main id="view-root" class="view-root" tabindex="-1"></main>
+      <footer class="app-footer"><span>SitePilot keeps your web organized.</span><span>Private by design <b>·</b> Stored on this device</span></footer>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="storage.js"></script>
+  <script src="website-detection.js"></script>
+  <script src="statistics.js"></script>
+  <script src="quick-actions.js"></script>
+  <script src="reminders.js"></script>
+  <script src="settings.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
